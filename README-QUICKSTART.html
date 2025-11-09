@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万能AI部署系统 - 快速启动指南</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        h2 {
+            color: #3498db;
+            margin-top: 30px;
+        }
+        .method {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .button {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .button:hover {
+            background-color: #2980b9;
+        }
+        .note {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <h1>万能AI部署系统 - 快速启动指南</h1>
+    
+    <div class="note">
+        <strong>注意：</strong>所有系统文件已整理到根目录，您可以通过以下方法访问系统。
+    </div>
+    
+    <h2>方法一：直接打开HTML文件</h2>
+    <div class="method">
+        <p>最简单的方法是直接双击打开根目录下的 <code>index.html</code> 文件。</p>
+        <p>系统将在您的默认浏览器中打开。</p>
+        <p><strong>优点：</strong>无需安装任何额外软件</p>
+        <p><strong>限制：</strong>某些高级功能（如API调用）可能受浏览器安全策略限制</p>
+    </div>
+    
+    <h2>方法二：使用浏览器打开</h2>
+    <div class="method">
+        <p>1. 右键点击 <code>index.html</code> 文件</p>
+        <p>2. 选择 "打开方式"</p>
+        <p>3. 选择您喜欢的浏览器（Chrome、Firefox、Edge等）</p>
+    </div>
+    
+    <h2>方法三：使用本地服务器（推荐）</h2>
+    <div class="method">
+        <p>如果您有Python环境，可以使用以下命令启动本地服务器：</p>
+        <pre><code>python -m http.server 8000</code></pre>
+        <p>然后在浏览器中访问：<a href="http://localhost:8000/index.html" class="button">http://localhost:8000/index.html</a></p>
+        
+        <p>或者，如果您安装了Node.js，可以使用：</p>
+        <pre><code>npx http-server -p 8000</code></pre>
+    </div>
+    
+    <h2>系统文件结构</h2>
+    <p>主要文件：</p>
+    <ul>
+        <li><strong>index.html</strong> - 主页面</li>
+        <li><strong>css/style.css</strong> - 样式文件</li>
+        <li><strong>js/app.js</strong> - JavaScript功能代码</li>
+        <li><strong>config.js</strong> - 系统配置文件</li>
+        <li><strong>assets/</strong> - 图像和资源文件</li>
+    </ul>
+    
+    <h2>首次使用</h2>
+    <p>1. 打开系统后，在侧边栏设置您的API密钥</p>
+    <p>2. 选择您想要使用的AI模型</p>
+    <p>3. 通过顶部导航栏切换不同功能模块（聊天、文生图、音乐生成等）</p>
+    
+    <div class="note">
+        <strong>提示：</strong>如果您遇到任何问题，请确保所有文件都在正确的位置，特别是css和js文件夹。
+    </div>
+</body>
+</html>

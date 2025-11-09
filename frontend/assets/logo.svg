@@ -1,0 +1,28 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆 -->
+  <circle cx="60" cy="60" r="55" fill="url(#gradientBg)"/>
+  
+  <!-- AI图标 -->
+  <path d="M35 30C35 24.477 39.477 20 45 20H75C80.523 20 85 24.477 85 30V90C85 95.523 80.523 100 75 100H45C39.477 100 35 95.523 35 90V30Z" fill="white" fill-opacity="0.9"/>
+  
+  <!-- 神经网络线条 -->
+  <path d="M50 35V50L60 60L70 50V35" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 50V65L60 75L70 65V50" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 45H30" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M90 45H80" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M40 60H30" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+  <path d="M90 60H80" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- AI文字 -->
+  <text x="45" y="85" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#4F46E5">AI</text>
+  <text x="65" y="85" font-family="Arial, sans-serif" font-size="14" fill="#10B981">系统</text>
+  
+  <!-- 渐变定义 -->
+  <defs>
+    <linearGradient id="gradientBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+</svg>

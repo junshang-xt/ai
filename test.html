@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万能AI部署系统 - 环境检查</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #4F46E5;
+            text-align: center;
+        }
+        .check-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.success {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .status.failure {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        .status.warning {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .logs {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .button {
+            background-color: #4F46E5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .button:hover {
+            background-color: #4338ca;
+        }
+        .info-box {
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+        .file-list {
+            list-style: none;
+            padding: 0;
+        }
+        .file-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .file-list li:last-child {
+            border-bottom: none;
+        }
+        .file-status {
+            float: right;
+            font-size: 14px;
+        }
+        .file-exists {
+            color: #10B981;
+        }
+        .file-missing {
+            color: #EF4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>万能AI部署系统 - 环境检查</h1>
+        
+        <div class="check-item">
+            <h3>浏览器兼容性检查 <span id="browser-status" class="status">检查中...</span></h3>
+            <div id="browser-details"></div>
+        </div>
+        
+        <div class="check-item">
+            <h3>文件完整性检查 <span id="files-status" class="status">检查中...</span></h3>
+            <ul id="file-list" class="file-list"></ul>
+        </div>
+        
+        <div class="check-item">
+            <h3>本地存储测试 <span id="storage-status" class="status">检查中...</span></h3>
+            <div id="storage-details"></div>
+        </div>
+        
+        <div class="check-item">
+            <h3>API连接模拟测试 <span id="api-status" class="status">检查中...</span></h3>
+            <div id="api-details"></div>
+        </div>
+        
+        <div class="logs">
+            <h3>系统日志</h3>
+            <div id="logs"></div>
+        </div>
+        
+        <a href="frontend/index.html">
+            <button class="button">启动系统</button>
+        </a>
+        
+        <div class="info-box">
+            <h3>说明</h3>
+            <p>此页面用于验证系统环境和文件完整性。点击上方按钮启动万能AI部署系统。如果有任何错误，请检查相关文件是否正确安装。</p>
+        </div>
+    </div>
+    
+    <script>
+        // 日志函数
+        function log(message) {
+            const logsDiv = document.getElementById('logs');
+            logsDiv.innerHTML += new Date().toLocaleTimeString() + ': ' + message + '\n';
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        }
+        
+        // 检查浏览器兼容性
+        function checkBrowserCompatibility() {
+            log('开始检查浏览器兼容性...');
+            const browserStatus = document.getElementById('browser-status');
+            const browserDetails = document.getElementById('browser-details');
+            
+            let isCompatible = true;
+            let details = '';
+            
+            // 检查必要的API支持
+            const features = [
+                { name: 'LocalStorage', supported: 'localStorage' in window && window['localStorage'] !== null },
+                { name: 'Fetch API', supported: 'fetch' in window },
+                { name: 'Promise', supported: 'Promise' in window },
+                { name: 'ES6+', supported: typeof Symbol !== 'undefined' && Symbol.iterator in Array.prototype },
+                { name: 'Web Workers', supported: 'Worker' in window },
+                { name: 'WebGL', supported: (function() {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+                    } catch(e) {
+                        return false;
+                    }
+                })() }
+            ];
+            
+            details += '<h4>浏览器功能支持：</h4><ul>';
+            features.forEach(feature => {
+                details += `<li>${feature.name}: <strong>${feature.supported ? '✓ 支持' : '✗ 不支持'}</strong></li>`;
+                if (!feature.supported && ['LocalStorage', 'Fetch API', 'Promise'].includes(feature.name)) {
+                    isCompatible = false;
+                }
+            });
+            details += '</ul>';
+            
+            // 显示浏览器信息
+            const userAgent = navigator.userAgent;
+            details += `<h4>浏览器信息：</h4><p>${userAgent}</p>`;
+            
+            browserDetails.innerHTML = details;
+            browserStatus.className = `status ${isCompatible ? 'success' : 'warning'}`;
+            browserStatus.textContent = isCompatible ? '兼容' : '部分功能可能受限';
+            
+            log('浏览器兼容性检查完成：' + (isCompatible ? '通过' : '部分通过'));
+        }
+        
+        // 检查文件完整性
+        function checkFileIntegrity() {
+            log('开始检查文件完整性...');
+            const filesStatus = document.getElementById('files-status');
+            const fileList = document.getElementById('file-list');
+            
+            const requiredFiles = [
+                'frontend/index.html',
+                'frontend/css/style.css',
+                'frontend/js/app.js',
+                'frontend/js/models.js',
+                'frontend/js/auth.js',
+                'frontend/js/storage.js',
+                'frontend/js/utils.js',
+                'frontend/js/api.js',
+                'frontend/config.js',
+                'README.md',
+                'docs/部署指南.md'
+            ];
+            
+            let missingCount = 0;
+            
+            // 使用Promise.all来并行检查文件
+            const filePromises = requiredFiles.map(file => {
+                return new Promise(resolve => {
+                    const listItem = document.createElement('li');
+                    listItem.textContent = file;
+                    
+                    const fileStatus = document.createElement('span');
+                    fileStatus.className = 'file-status';
+                    listItem.appendChild(fileStatus);
+                    fileList.appendChild(listItem);
+                    
+                    // 尝试加载文件
+                    fetch(file).then(response => {
+                        if (response.ok) {
+                            fileStatus.className = 'file-status file-exists';
+                            fileStatus.textContent = '✓ 存在';
+                            log(`文件存在: ${file}`);
+                            resolve(true);
+                        } else {
+                            throw new Error('File not found');
+                        }
+                    }).catch(error => {
+                        fileStatus.className = 'file-status file-missing';
+                        fileStatus.textContent = '✗ 缺失';
+                        missingCount++;
+                        log(`文件缺失: ${file}`);
+                        resolve(false);
+                    });
+                });
+            });
+            
+            Promise.all(filePromises).then(results => {
+                if (missingCount === 0) {
+                    filesStatus.className = 'status success';
+                    filesStatus.textContent = '完整';
+                    log('文件完整性检查通过：所有必要文件都存在');
+                } else {
+                    filesStatus.className = 'status failure';
+                    filesStatus.textContent = `缺失 ${missingCount} 个文件`;
+                    log(`文件完整性检查失败：缺失 ${missingCount} 个文件`);
+                }
+            });
+        }
+        
+        // 测试本地存储
+        function testLocalStorage() {
+            log('开始测试本地存储...');
+            const storageStatus = document.getElementById('storage-status');
+            const storageDetails = document.getElementById('storage-details');
+            
+            try {
+                // 测试存储写入
+                localStorage.setItem('testKey', 'testValue');
+                const value = localStorage.getItem('testKey');
+                localStorage.removeItem('testKey');
+                
+                // 检查存储空间
+                const estimate = navigator.storage && navigator.storage.estimate ? 
+                    navigator.storage.estimate() : Promise.resolve({});
+                
+                estimate.then(info => {
+                    let details = '<h4>本地存储测试结果：</h4>';
+                    details += '<p><strong>写入测试：</strong>✓ 成功</p>';
+                    
+                    if (info.quota !== undefined && info.usage !== undefined) {
+                        const quotaMB = (info.quota / (1024 * 1024)).toFixed(2);
+                        const usageMB = (info.usage / (1024 * 1024)).toFixed(2);
+                        const usagePercent = ((info.usage / info.quota) * 100).toFixed(1);
+                        
+                        details += `<p><strong>存储配额：</strong>${quotaMB} MB</p>`;
+                        details += `<p><strong>已用空间：</strong>${usageMB} MB (${usagePercent}%)</p>`;
+                        log(`本地存储测试完成：配额 ${quotaMB} MB，已用 ${usagePercent}%`);
+                    } else {
+                        details += '<p><strong>存储配额：</strong>无法确定</p>';
+                        log('本地存储测试完成，但无法确定存储配额');
+                    }
+                    
+                    storageDetails.innerHTML = details;
+                    storageStatus.className = 'status success';
+                    storageStatus.textContent = '可用';
+                });
+            } catch (error) {
+                storageDetails.innerHTML = `<p><strong>错误：</strong>${error.message}</p>`;
+                storageStatus.className = 'status failure';
+                storageStatus.textContent = '不可用';
+                log(`本地存储测试失败：${error.message}`);
+            }
+        }
+        
+        // 模拟API连接测试
+        function testAPIConnection() {
+            log('开始模拟API连接测试...');
+            const apiStatus = document.getElementById('api-status');
+            const apiDetails = document.getElementById('api-details');
+            
+            // 模拟延迟
+            setTimeout(() => {
+                const details = '<h4>API连接测试：</h4>';
+                details += '<p><strong>状态：</strong>模拟测试通过</p>';
+                details += '<p><strong>说明：</strong>此为模拟测试，实际API连接需要在系统中配置密钥</p>';
+                details += '<p><strong>支持的API：</strong>OpenAI (GPT/DALL-E), 文心一言, 通义千问</p>';
+                
+                apiDetails.innerHTML = details;
+                apiStatus.className = 'status success';
+                apiStatus.textContent = '模拟通过';
+                log('API连接模拟测试完成');
+            }, 1000);
+        }
+        
+        // 初始化检查
+        function initializeChecks() {
+            log('开始系统环境检查...');
+            
+            // 依次执行各项检查
+            setTimeout(checkBrowserCompatibility, 100);
+            setTimeout(checkFileIntegrity, 500);
+            setTimeout(testLocalStorage, 1000);
+            setTimeout(testAPIConnection, 1500);
+            
+            setTimeout(() => {
+                log('所有检查完成，系统准备就绪');
+            }, 2000);
+        }
+        
+        // 页面加载完成后执行检查
+        window.addEventListener('load', initializeChecks);
+    </script>
+</body>
+</html>

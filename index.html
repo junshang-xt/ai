@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万能AI部署系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <header class="navbar">
+            <div class="logo">
+                <h1>万能AI部署系统</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-module="chat">聊天</a>
+                <a href="#" class="nav-item" data-module="image">文生图</a>
+                <a href="#" class="nav-item" data-module="music">音乐生成</a>
+                <a href="#" class="nav-item" data-module="document">文档解析</a>
+                  <a href="#" class="nav-item" data-module="code">代码生成</a>
+            </nav>
+            <div class="user-section">
+                <span id="user-name">游客</span>
+                <button id="login-btn" class="btn-primary">登录</button>
+            </div>
+        </header>
+
+        <!-- 登录模态框 -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h2>用户登录</h2>
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="请输入密码">
+                </div>
+                <button id="submit-login" class="btn-primary full-width">登录</button>
+                <p class="register-link">还没有账号？<a href="#">立即注册</a></p>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 模型选择侧边栏 -->
+            <aside class="model-sidebar">
+                <h3>模型选择</h3>
+                <div class="model-group">
+                    <h4>对话模型</h4>
+                    <label class="model-option">
+                        <input type="radio" name="chat-model" value="gpt" checked>
+                        <span>GPT</span>
+                    </label>
+                    <label class="model-option">
+                        <input type="radio" name="chat-model" value="wenxin">
+                        <span>文心一言</span>
+                    </label>
+                    <label class="model-option">
+                        <input type="radio" name="chat-model" value="tongyi">
+                        <span>通义千问</span>
+                    </label>
+                    <label class="model-option">
+                        <input type="radio" name="chat-model" value="penAI">
+                        <span>penAI</span>
+                    </label>
+                    <label class="model-option">
+                        <input type="radio" name="chat-model" value="DALL-ES">
+                        <span>DALL-ES</span>
+                    </label>
+                    <label class="model-option">
+                        <input type="radio" name="chat-model" value="unoAI">
+                        <span>unoAI</span>
+                    </label>
+                </div>
+                
+                <div class="model-group">
+                    <h4>图像模型</h4>
+                    <label class="model-option">
+                        <input type="radio" name="image-model" value="dall-e" checked>
+                        <span>DALL-E</span>
+                    </label>
+                    <label class="model-option">
+                        <input type="radio" name="image-model" value="midjourney">
+                        <span>Midjourney</span>
+                    </label>
+                    <label class="model-option">
+                        <input type="radio" name="image-model" value="stable-diffusion">
+                        <span>Stable Diffusion</span>
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <h4>系统设置</h4>
+                    <label class="setting-option">
+                        <input type="checkbox" id="stream-response" checked>
+                        <span>流式响应</span>
+                    </label>
+                    <label class="setting-option">
+                        <input type="checkbox" id="save-history" checked>
+                        <span>保存对话记录</span>
+                    </label>
+                </div>
+
+                <div class="api-key-section">
+                    <h4>API密钥设置</h4>
+                    <div class="form-group">
+                        <input type="password" id="api-key" placeholder="请输入API密钥">
+                    </div>
+                    <button id="save-api-key" class="btn-secondary">保存密钥</button>
+                </div>
+            </aside>
+
+            <!-- 功能模块内容区 -->
+            <div class="content-area">
+                <!-- 聊天模块 -->
+                <section id="chat" class="module active">
+                    <div class="chat-container">
+                        <div id="chat-history" class="chat-history">
+                            <div class="system-message">
+                                <p>欢迎使用万能AI部署系统！请选择一个模型开始对话。</p>
+                            </div>
+                        </div>
+                        <div id="chat-input" class="chat-input-area">
+                            <textarea placeholder="请输入您的问题..."></textarea>
+                            <button class="btn-primary">发送</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 文生图模块 -->
+                <section id="image" class="module">
+                    <div class="image-generation">
+                        <div class="prompt-area">
+                            <textarea id="image-prompt" placeholder="请输入图像描述..."></textarea>
+                            <div class="image-settings">
+                                <div class="setting-item">
+                                    <label>分辨率</label>
+                                    <select id="image-resolution">
+                                        <option value="256x256">256x256</option>
+                                        <option value="512x512" selected>512x512</option>
+                                        <option value="1024x1024">1024x1024</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>风格</label>
+                                    <select id="image-style">
+                                        <option value="realistic">写实</option>
+                                        <option value="anime">动漫</option>
+                                        <option value="cartoon">卡通</option>
+                                        <option value="abstract">抽象</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn-primary">生成图像</button>
+                        </div>
+                        <div id="image-results" class="image-results">
+                            <p class="placeholder">生成的图像将显示在这里</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 音乐生成模块 -->
+                <section id="music" class="module">
+                    <div class="music-generation">
+                        <div class="music-prompt-area">
+                            <textarea id="music-prompt" placeholder="请输入音乐描述..."></textarea>
+                            <div class="music-settings">
+                                <div class="setting-item">
+                                    <label>风格</label>
+                                    <select id="music-style">
+                                        <option value="classical">古典</option>
+                                        <option value="pop">流行</option>
+                                        <option value="rock">摇滚</option>
+                                        <option value="jazz">爵士</option>
+                                        <option value="electronic">电子</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>时长</label>
+                                    <select id="music-duration">
+                                        <option value="15">15秒</option>
+                                        <option value="30">30秒</option>
+                                        <option value="60">60秒</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn-primary">生成音乐</button>
+                        </div>
+                        <div id="music-results" class="music-results">
+                            <p class="placeholder">生成的音乐将显示在这里</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 文档解析模块 -->
+                <section id="document" class="module">
+                    <div class="document-analysis">
+                        <div class="upload-area">
+                            <div id="drop-area" class="drop-zone">
+                                <p>拖拽文件到此处或点击上传</p>
+                                <input type="file" id="file-upload" multiple>
+                            </div>
+                            <div id="file-list" class="file-list">
+                                <!-- 上传的文件列表将显示在这里 -->
+                            </div>
+                        </div>
+                        <div class="analysis-options">
+                            <label class="option-item">
+                                <input type="checkbox" value="summary">
+                                <span>生成摘要</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" value="keywords">
+                                <span>提取关键词</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" value="qa">
+                                <span>问答生成</span>
+                            </label>
+                            <button class="btn-primary">开始解析</button>
+                        </div>
+                        <div id="analysis-results" class="analysis-results">
+                            <p class="placeholder">解析结果将显示在这里</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 代码生成模块 -->
+                <section id="code" class="module">
+                    <div class="code-generation">
+                        <div class="code-prompt-area">
+                            <textarea id="code-prompt" placeholder="请输入代码需求描述..."></textarea>
+                            <div class="code-settings">
+                                <div class="setting-item">
+                                    <label>编程语言</label>
+                                    <select id="programming-language">
+                                        <option value="javascript">JavaScript</option>
+                                        <option value="python">Python</option>
+                                        <option value="java">Java</option>
+                                        <option value="c++">C++</option>
+                                        <option value="go">Go</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>框架</label>
+                                    <select id="framework">
+                                        <option value="none">无</option>
+                                        <option value="react">React</option>
+                                        <option value="vue">Vue</option>
+                                        <option value="angular">Angular</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn-primary">生成代码</button>
+                        </div>
+                        <div id="code-results" class="code-results">
+                            <div class="code-header">
+                                <span id="code-language-display">JavaScript</span>
+                                <div class="code-actions">
+                                    <button class="btn-secondary">复制代码</button>
+                                    <button class="btn-secondary">下载代码</button>
+                                </div>
+                            </div>
+                            <pre id="code-content"><code>// 生成的代码将显示在这里</code></pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 底部状态栏 -->
+        <footer class="footer">
+            <div class="status-info">
+                <span id="connection-status" class="status-connected">✓ 已连接</span>
+                <span id="current-model">当前模型: GPT</span>
+            </div>
+            <div class="version-info">
+                <span>版本 1.0.0</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/models.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+</body>
+</html>
